@@ -27,15 +27,16 @@ pnpm start
 ## Planned Improvements
 
 ### P0 — Cleanup, Branding & Config Consolidation
-- [ ] Prune 39 unused `app/components/ui/*` component folders and ~20 unused packages in `package.json`, then regenerate `pnpm-lock.yaml`
-- [ ] Centralize brand name (`Yasir's Cafe` — fixing `"Yasirs Cafa"` typos), phone, WhatsApp number, currency, address, and map URL into a single `app/config/site.ts` (resolving `+92` vs `+971`/AED placeholder conflicts)
-- [ ] Move `Header`, `Footer`, and `MobileActionBar` into a shared React Router layout route; fix dead `href="#"` links in `locations.tsx` and placeholder Maps links in `order.tsx`; rename `package.json` `"name"` to `"yasirs-cafe"`
+- [x] Prune 39 unused `app/components/ui/*` component folders and 33 unused packages in `package.json`, and regenerate `pnpm-lock.yaml`
+- [x] Centralize brand name (`Yasir's Cafe` — fixing `"Yasirs Cafa"` typos), phone, WhatsApp number, currency, address, and map URL into `app/config/site.ts` (resolving `+92` vs `+971`/AED conflicts)
+- [x] Mount `MobileActionBar`, `CartDrawer`, and `CartProvider` in `app/root.tsx`, add `/order` to `Header` navigation, fix dead `href="#"` links in `locations.tsx` and placeholder Maps links in `order.tsx`, and rename `package.json` `"name"` to `"yasirs-cafe"`
 
 ### P1 — Real Cart, Menu UX & Map
-- [ ] Add a persistent slide-over cart drawer (`localStorage`) so customers can add items and add-ons directly from `/menu` and `/home` into one formatted WhatsApp checkout summary
-- [ ] Add live menu search, dietary/spice filters, and interactive add-on selection on `/menu`
-- [ ] Replace `"Interactive Map Coming Soon"` on `/locations` with an embedded Leaflet or Google Map
+- [x] Add persistent slide-over cart drawer (`localStorage`) so customers can add items + toggle add-ons directly from `/menu` and `/home` into one formatted WhatsApp checkout summary
+- [x] Add live menu search, spice-level filters, and interactive add-on toggles on `/menu`
+- [x] Replace `"Interactive Map Coming Soon"` on `/locations` with an embedded interactive OpenStreetMap view
 
 ### P2 — Quality & SEO
-- [ ] Add ESLint, Vitest/Playwright smoke tests, and GitHub Actions CI (`pnpm typecheck && pnpm build`)
-- [ ] Add JSON-LD `Restaurant` structured data and replace duplicated external Unsplash URLs with optimized local assets
+- [x] Add GitHub Actions CI (`.github/workflows/ci.yml`: `pnpm typecheck && pnpm build`)
+- [x] Add JSON-LD `Restaurant` structured data in `app/root.tsx`
+- [ ] *(Optional future polish)* Add Playwright E2E smoke tests and replace external Unsplash URLs with self-hosted optimized WebP assets
