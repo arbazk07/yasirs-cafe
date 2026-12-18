@@ -1,57 +1,56 @@
 import { Link } from "react-router";
-import { Menu, X, Phone, MessageCircle } from "lucide-react";
+import { Menu, X, Phone, MessageCircle, ShoppingBag } from "lucide-react";
 import { Button } from "~/components/ui/button/button";
 import { ColorSchemeToggle } from "~/components/ui/color-scheme-toggle/color-scheme-toggle";
+import { SITE_CONFIG, buildWhatsAppUrl } from "~/config/site";
+import { useCart } from "~/context/cart-context";
 import styles from "./header.module.css";
 import { useState } from "react";
 
-const PHONE_NUMBER = "+92-XXX-XXXXXXX";
-const WHATSAPP_NUMBER = "92XXXXXXXXXX";
+const NAV_LINKS = [
+  { to: "/", label: "Home" },
+  { to: "/menu", label: "Menu" },
+  { to: "/order", label: "Order" },
+  { to: "/about", label: "About" },
+  { to: "/gallery", label: "Gallery" },
+  { to: "/reviews", label: "Reviews" },
+  { to: "/locations", label: "Locations" },
+  { to: "/contact", label: "Contact" },
+];
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { totalCount, setIsOpen } = useCart();
 
   const handleWhatsAppClick = () => {
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=Hi, I want to order from Yasirs Cafa`, "_blank");
+    window.open(buildWhatsAppUrl(`Hi, I want to order from ${SITE_CONFIG.brandName}`), "_blank", "noopener,noreferrer");
   };
 
   const handleCallClick = () => {
-    window.location.href = `tel:${PHONE_NUMBER}`;
+    window.location.href = `tel:${SITE_CONFIG.phoneHref}`;
   };
 
   return (
     <header className={styles.header}>
       <div className={styles.container}>
         <Link to="/" className={styles.logo}>
-          Yasirs Cafe
+          {SITE_CONFIG.brandName}
         </Link>
 
         <nav className={styles.nav}>
-          <Link to="/" className={styles.navLink}>
-            Home
-          </Link>
-          <Link to="/menu" className={styles.navLink}>
-            Menu
-          </Link>
-          <Link to="/about" className={styles.navLink}>
-            About
-          </Link>
-          <Link to="/gallery" className={styles.navLink}>
-            Gallery
-          </Link>
-          <Link to="/reviews" className={styles.navLink}>
-            Reviews
-          </Link>
-          <Link to="/locations" className={styles.navLink}>
-            Locations
-          </Link>
-          <Link to="/contact" className={styles.navLink}>
-            Contact
-          </Link>
+          {NAV_LINKS.map((item) => (
+            <Link key={item.to} to={item.to} className={styles.navLink}>
+              {item.label}
+            </Link>
+          ))}
         </nav>
 
         <div className={styles.actions}>
           <ColorSchemeToggle />
+          <Button variant="outline" size="sm" onClick={() => setIsOpen(true)} aria-label="Open order cart">
+            <ShoppingBag size={16} />
+            {totalCount > 0 ? `Cart (${totalCount})` : "Cart"}
+          </Button>
           <Button variant="outline" size="sm" onClick={handleCallClick}>
             <Phone size={16} />
             Call
@@ -60,7 +59,11 @@ export function Header() {
             <MessageCircle size={16} />
             Order Now
           </Button>
-          <button className={styles.mobileMenuButton} onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+          <button
+            className={styles.mobileMenuButton}
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle navigation menu"
+          >
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
@@ -68,27 +71,16 @@ export function Header() {
 
       {mobileMenuOpen && (
         <nav className={styles.mobileMenu}>
-          <Link to="/" className={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
-            Home
-          </Link>
-          <Link to="/menu" className={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
-            Menu
-          </Link>
-          <Link to="/about" className={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
-            About
-          </Link>
-          <Link to="/gallery" className={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
-            Gallery
-          </Link>
-          <Link to="/reviews" className={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
-            Reviews
-          </Link>
-          <Link to="/locations" className={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
-            Locations
-          </Link>
-          <Link to="/contact" className={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
-            Contact
-          </Link>
+          {NAV_LINKS.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              className={styles.mobileNavLink}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
       )}
     </header>

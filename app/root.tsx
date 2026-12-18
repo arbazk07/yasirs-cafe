@@ -2,6 +2,10 @@ import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration }
 
 import type { Route } from "./+types/root";
 import { Toaster } from "./components/ui/toaster/toaster";
+import { CartDrawer } from "./components/cart-drawer/cart-drawer";
+import { MobileActionBar } from "./components/mobile-action-bar/mobile-action-bar";
+import { CartProvider } from "./context/cart-context";
+import { RESTAURANT_JSON_LD } from "./config/site";
 import colorSchemeApi from "@dazl/color-scheme/client?url";
 
 import "./styles/reset.css";
@@ -42,12 +46,20 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(RESTAURANT_JSON_LD) }}
+        />
         <script src={colorSchemeApi}></script>
         <Links />
       </head>
       <body>
-        {children}
-        <Toaster />
+        <CartProvider>
+          {children}
+          <CartDrawer />
+          <MobileActionBar />
+          <Toaster />
+        </CartProvider>
         <ScrollRestoration />
         <Scripts />
       </body>
