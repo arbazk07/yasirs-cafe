@@ -1,0 +1,210 @@
+.container {
+  min-height: 100vh;
+  background: var(--color-neutral-1);
+}
+
+.hero {
+  padding: var(--space-9) var(--space-6);
+  text-align: center;
+  background: linear-gradient(
+    135deg,
+    var(--color-charcoal) 0%,
+    color-mix(in srgb, var(--color-charcoal) 90%, var(--color-accent-9)) 100%
+  );
+  color: var(--color-cream);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-gold) 10%, transparent) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.title {
+  font: var(--font-display);
+  margin-bottom: var(--space-4);
+  position: relative;
+  animation: fade-in-up 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.subtitle {
+  font: var(--font-body);
+  font-size: 1.25rem;
+  opacity: 0.9;
+  max-width: 600px;
+  margin: 0 auto;
+  animation: fade-in-up 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both;
+}
+
+.content {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6);
+}
+
+.orderMethods {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-6);
+  margin-bottom: var(--space-9);
+}
+
+.methodCard {
+  padding: var(--space-7);
+  background: var(--color-cream);
+  border-radius: var(--radius-4);
+  border: 1px solid var(--color-neutral-4);
+  text-align: center;
+  transition: all 0.4s ease;
+  animation: fade-in-up 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.methodCard:nth-child(1) { animation-delay: 0.1s; }
+.methodCard:nth-child(2) { animation-delay: 0.2s; }
+.methodCard:nth-child(3) { animation-delay: 0.3s; }
+
+.methodCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px color-mix(in srgb, var(--color-charcoal) 12%, transparent);
+  border-color: var(--color-accent-6);
+}
+
+.methodIcon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto var(--space-5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-accent-3), var(--color-accent-4));
+  border-radius: 50%;
+  color: var(--color-accent-11);
+  transition: all 0.4s ease;
+}
+
+.methodCard:hover .methodIcon {
+  background: linear-gradient(135deg, var(--color-accent-9), var(--color-gold));
+  color: var(--color-cream);
+  transform: scale(1.1);
+}
+
+.methodTitle {
+  font: var(--font-subheading);
+  color: var(--color-charcoal);
+  margin-bottom: var(--space-2);
+}
+
+.methodText {
+  font: var(--font-body);
+  color: var(--color-charcoal-light);
+  margin-bottom: var(--space-5);
+}
+
+.methodButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  font: var(--font-body);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: var(--space-3) var(--space-5);
+  background: linear-gradient(135deg, var(--color-accent-9), var(--color-gold));
+  color: var(--color-cream);
+  border: none;
+  border-radius: var(--radius-round);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.methodButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px color-mix(in srgb, var(--color-accent-9) 40%, transparent);
+}
+
+.methodButton.secondary {
+  background: transparent;
+  color: var(--color-accent-11);
+  border: 2px solid var(--color-accent-7);
+}
+
+.methodButton.secondary:hover {
+  background: var(--color-accent-9);
+  border-color: var(--color-accent-9);
+  color: var(--color-cream);
+}
+
+.infoSection {
+  background: linear-gradient(135deg, var(--color-neutral-2), var(--color-cream));
+  border-radius: var(--radius-5);
+  padding: var(--space-8);
+}
+
+.infoTitle {
+  font: var(--font-heading);
+  color: var(--color-charcoal);
+  text-align: center;
+  margin-bottom: var(--space-6);
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-5);
+}
+
+.infoItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.infoItem svg {
+  color: var(--color-accent-9);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.infoItem div {
+  font: var(--font-body);
+  color: var(--color-charcoal-light);
+}
+
+.infoItem strong {
+  display: block;
+  color: var(--color-charcoal);
+  margin-bottom: var(--space-1);
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: var(--space-7) var(--space-4);
+  }
+
+  .content {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .orderMethods {
+    grid-template-columns: 1fr;
+  }
+
+  .infoSection {
+    padding: var(--space-6);
+  }
+
+  .infoGrid {
+    grid-template-columns: 1fr;
+  }
+}

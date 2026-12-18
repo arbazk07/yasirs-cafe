@@ -1,0 +1,557 @@
+/* ========================================
+   HERO SECTION - Immersive & Premium
+======================================== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-6);
+  overflow: hidden;
+  background: 
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-charcoal) 70%, transparent) 0%,
+      color-mix(in srgb, var(--color-charcoal) 50%, transparent) 50%,
+      color-mix(in srgb, var(--color-charcoal) 80%, transparent) 100%
+    ),
+    url('https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=1920&q=80') center/cover no-repeat;
+  background-attachment: fixed;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse at 30% 20%, color-mix(in srgb, var(--color-accent-9) 15%, transparent), transparent 60%),
+    radial-gradient(ellipse at 70% 80%, color-mix(in srgb, var(--color-gold) 10%, transparent), transparent 50%);
+  pointer-events: none;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  text-align: center;
+  animation: fade-in-up 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.heroHeadline {
+  font: var(--font-display);
+  color: var(--color-cream);
+  margin-bottom: var(--space-5);
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+  letter-spacing: -0.02em;
+  animation: fade-in-up 1s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both;
+}
+
+.heroSubtext {
+  font: var(--font-subheading);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  color: color-mix(in srgb, var(--color-cream) 85%, transparent);
+  margin-bottom: var(--space-7);
+  letter-spacing: 0.02em;
+  animation: fade-in-up 1s cubic-bezier(0.4, 0, 0.2, 1) 0.4s both;
+}
+
+.heroCtas {
+  display: flex;
+  gap: var(--space-4);
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: var(--space-8);
+  animation: fade-in-up 1s cubic-bezier(0.4, 0, 0.2, 1) 0.6s both;
+}
+
+.heroCtas button,
+.heroCtas a {
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: var(--space-4) var(--space-7);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.heroCtas button:first-child {
+  background: linear-gradient(135deg, var(--color-accent-9), var(--color-gold));
+  border: none;
+  box-shadow: 
+    0 8px 30px color-mix(in srgb, var(--color-accent-9) 40%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 20%, transparent);
+}
+
+.heroCtas button:first-child:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 40px color-mix(in srgb, var(--color-accent-9) 50%, transparent);
+}
+
+.heroCtas a {
+  background: transparent;
+  border: 2px solid var(--color-cream);
+  color: var(--color-cream);
+}
+
+.heroCtas a:hover {
+  background: var(--color-cream);
+  color: var(--color-charcoal);
+  transform: translateY(-3px);
+}
+
+.highlights {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fade-in-up 1s cubic-bezier(0.4, 0, 0.2, 1) 0.8s both;
+}
+
+.chip {
+  font: var(--font-caption);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: var(--space-2) var(--space-4);
+  background: color-mix(in srgb, var(--color-cream) 15%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid color-mix(in srgb, var(--color-cream) 30%, transparent);
+  border-radius: var(--radius-round);
+  color: var(--color-cream);
+  transition: all 0.3s ease;
+}
+
+.chip:hover {
+  background: color-mix(in srgb, var(--color-cream) 25%, transparent);
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   SECTIONS - Elegant Spacing
+======================================== */
+.section {
+  padding: var(--space-9) var(--space-6);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.sectionHeader {
+  text-align: center;
+  margin-bottom: var(--space-8);
+  animation: fade-in-up 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.sectionTitle {
+  font: var(--font-heading);
+  color: var(--color-charcoal);
+  margin-bottom: var(--space-3);
+  position: relative;
+  display: inline-block;
+}
+
+.sectionTitle::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-accent-9), transparent);
+}
+
+.sectionSubtitle {
+  font: var(--font-body);
+  color: var(--color-charcoal-light);
+  max-width: 600px;
+  margin: var(--space-4) auto 0;
+}
+
+/* ========================================
+   GRID LAYOUTS
+======================================== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--space-6);
+}
+
+.benefitsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-6);
+}
+
+/* ========================================
+   BENEFIT CARDS - Premium Touch
+======================================== */
+.benefitCard {
+  text-align: center;
+  padding: var(--space-7);
+  background: var(--color-cream);
+  border-radius: var(--radius-4);
+  border: 1px solid var(--color-neutral-4);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: fade-in-up 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.benefitCard:nth-child(1) { animation-delay: 0.1s; }
+.benefitCard:nth-child(2) { animation-delay: 0.2s; }
+.benefitCard:nth-child(3) { animation-delay: 0.3s; }
+.benefitCard:nth-child(4) { animation-delay: 0.4s; }
+
+.benefitCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 
+    0 20px 40px color-mix(in srgb, var(--color-charcoal) 10%, transparent),
+    0 0 0 1px var(--color-accent-6);
+  border-color: transparent;
+}
+
+.benefitIcon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto var(--space-5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-accent-3), var(--color-accent-4));
+  border-radius: 50%;
+  color: var(--color-accent-11);
+  transition: all 0.4s ease;
+}
+
+.benefitCard:hover .benefitIcon {
+  background: linear-gradient(135deg, var(--color-accent-9), var(--color-gold));
+  color: var(--color-cream);
+  transform: scale(1.1) rotate(5deg);
+}
+
+.benefitTitle {
+  font: var(--font-subheading);
+  color: var(--color-charcoal);
+  margin-bottom: var(--space-2);
+}
+
+.benefitText {
+  font: var(--font-body);
+  color: var(--color-charcoal-light);
+}
+
+/* ========================================
+   CATEGORY PREVIEW
+======================================== */
+.categoryPreview {
+  background: var(--color-cream);
+  border-radius: var(--radius-4);
+  padding: var(--space-6);
+  border: 1px solid var(--color-neutral-4);
+  transition: all 0.4s ease;
+  animation: fade-in-up 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.categoryPreview:nth-child(1) { animation-delay: 0.1s; }
+.categoryPreview:nth-child(2) { animation-delay: 0.2s; }
+.categoryPreview:nth-child(3) { animation-delay: 0.3s; }
+
+.categoryPreview:hover {
+  border-color: var(--color-accent-6);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--color-charcoal) 8%, transparent);
+}
+
+.categoryTitle {
+  font: var(--font-subheading);
+  color: var(--color-charcoal);
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-neutral-4);
+}
+
+.categoryItems {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.categoryItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-2) 0;
+  border-bottom: 1px dashed var(--color-neutral-4);
+}
+
+.categoryItem:last-child {
+  border-bottom: none;
+}
+
+.itemName {
+  font: var(--font-body);
+  color: var(--color-charcoal);
+}
+
+.itemPrice {
+  font: var(--font-caption);
+  font-weight: 600;
+  color: var(--color-accent-11);
+}
+
+/* ========================================
+   STORY SECTION
+======================================== */
+.storySection {
+  background: linear-gradient(135deg, var(--color-neutral-2), var(--color-cream));
+  border-radius: var(--radius-5);
+  padding: var(--space-9);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.storySection::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-accent-9), var(--color-gold), var(--color-accent-9));
+}
+
+.storyContent {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.storyText {
+  font: var(--font-body);
+  font-size: 1.125rem;
+  color: var(--color-charcoal-light);
+  margin-bottom: var(--space-4);
+  line-height: 1.8;
+}
+
+.storyText:last-of-type {
+  margin-bottom: var(--space-6);
+}
+
+/* ========================================
+   SOCIAL PROOF
+======================================== */
+.socialProof {
+  text-align: center;
+  padding: var(--space-8);
+  background: var(--color-cream);
+  border-radius: var(--radius-5);
+  border: 1px solid var(--color-neutral-4);
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.stars {
+  display: flex;
+  gap: var(--space-1);
+  color: var(--color-gold);
+}
+
+.ratingText {
+  font: var(--font-heading);
+  color: var(--color-charcoal);
+}
+
+.reviewSnippet {
+  font: var(--font-body);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--color-charcoal-light);
+  max-width: 600px;
+  margin: 0 auto var(--space-4);
+  line-height: 1.8;
+}
+
+.reviewer {
+  font: var(--font-caption);
+  font-weight: 600;
+  color: var(--color-accent-11);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ========================================
+   MAP SECTION
+======================================== */
+.mapSection {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.mapPlaceholder {
+  background: var(--color-cream);
+  border-radius: var(--radius-4);
+  padding: var(--space-9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-charcoal-light);
+  border: 1px solid var(--color-neutral-4);
+  min-height: 300px;
+}
+
+.hoursTable {
+  background: var(--color-cream);
+  border-radius: var(--radius-4);
+  padding: var(--space-6);
+  border: 1px solid var(--color-neutral-4);
+}
+
+.hourRow {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-neutral-4);
+}
+
+.hourRow:last-child {
+  border-bottom: none;
+}
+
+.hourDay {
+  font: var(--font-body);
+  font-weight: 500;
+  color: var(--color-charcoal);
+}
+
+.hourTime {
+  font: var(--font-body);
+  color: var(--color-accent-11);
+  font-weight: 600;
+}
+
+/* ========================================
+   FINAL CTA - Premium Call to Action
+======================================== */
+.finalCta {
+  text-align: center;
+  padding: var(--space-9);
+  background: linear-gradient(135deg, var(--color-charcoal) 0%, color-mix(in srgb, var(--color-charcoal) 85%, var(--color-accent-9)) 100%);
+  border-radius: var(--radius-5);
+  color: var(--color-cream);
+  position: relative;
+  overflow: hidden;
+}
+
+.finalCta::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-gold) 10%, transparent) 0%, transparent 50%);
+  animation: rotate-slow 30s linear infinite;
+}
+
+.finalCtaTitle {
+  font: var(--font-heading);
+  margin-bottom: var(--space-3);
+  position: relative;
+}
+
+.finalCtaText {
+  font: var(--font-body);
+  opacity: 0.9;
+  margin-bottom: var(--space-6);
+  position: relative;
+}
+
+.finalCtaButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font: var(--font-body);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: var(--space-4) var(--space-7);
+  background: linear-gradient(135deg, var(--color-accent-9), var(--color-gold));
+  color: var(--color-cream);
+  border: none;
+  border-radius: var(--radius-round);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  box-shadow: 0 8px 30px color-mix(in srgb, var(--color-accent-9) 40%, transparent);
+}
+
+.finalCtaButton:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 12px 40px color-mix(in srgb, var(--color-accent-9) 60%, transparent);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+@media (max-width: 1024px) {
+  .mapSection {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 90vh;
+    padding: var(--space-6) var(--space-4);
+    background-attachment: scroll;
+  }
+
+  .heroHeadline {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .section {
+    padding: var(--space-7) var(--space-4);
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .benefitsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .storySection {
+    padding: var(--space-6);
+  }
+
+  .finalCta {
+    padding: var(--space-6);
+  }
+}
+
+@media (max-width: 480px) {
+  .benefitsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .heroCtas {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .heroCtas button,
+  .heroCtas a {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,194 @@
+.container {
+  min-height: 100vh;
+  background: var(--color-neutral-1);
+}
+
+.hero {
+  padding: var(--space-9) var(--space-6);
+  text-align: center;
+  background: linear-gradient(
+    135deg,
+    var(--color-neutral-2) 0%,
+    var(--color-cream) 50%,
+    var(--color-neutral-3) 100%
+  );
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--color-accent-9), var(--color-gold), var(--color-accent-9), transparent);
+}
+
+.title {
+  font: var(--font-display);
+  color: var(--color-charcoal);
+  margin-bottom: var(--space-3);
+  animation: fade-in-up 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.subtitle {
+  font: var(--font-body);
+  font-size: 1.125rem;
+  color: var(--color-charcoal-light);
+  max-width: 600px;
+  margin: 0 auto;
+  animation: fade-in-up 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both;
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-8);
+  margin-top: var(--space-6);
+  animation: fade-in-up 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.4s both;
+}
+
+.stat {
+  text-align: center;
+}
+
+.statValue {
+  font: var(--font-display);
+  font-size: 3rem;
+  color: var(--color-accent-11);
+}
+
+.statLabel {
+  font: var(--font-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-charcoal-light);
+}
+
+.stars {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-1);
+  color: var(--color-gold);
+  margin-top: var(--space-2);
+}
+
+.content {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6);
+}
+
+.reviewsList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.reviewCard {
+  padding: var(--space-6);
+  background: var(--color-cream);
+  border-radius: var(--radius-4);
+  border: 1px solid var(--color-neutral-4);
+  transition: all 0.4s ease;
+  animation: fade-in-up 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.reviewCard:nth-child(1) { animation-delay: 0.1s; }
+.reviewCard:nth-child(2) { animation-delay: 0.2s; }
+.reviewCard:nth-child(3) { animation-delay: 0.3s; }
+.reviewCard:nth-child(4) { animation-delay: 0.4s; }
+.reviewCard:nth-child(5) { animation-delay: 0.5s; }
+
+.reviewCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px color-mix(in srgb, var(--color-charcoal) 10%, transparent);
+  border-color: var(--color-accent-6);
+}
+
+.reviewHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-4);
+}
+
+.reviewAuthor {
+  font: var(--font-subheading);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: var(--color-charcoal);
+}
+
+.reviewDate {
+  font: var(--font-caption);
+  color: var(--color-charcoal-light);
+}
+
+.reviewRating {
+  display: flex;
+  gap: var(--space-1);
+  color: var(--color-gold);
+}
+
+.reviewText {
+  font: var(--font-body);
+  font-size: 1.125rem;
+  font-style: italic;
+  color: var(--color-charcoal-light);
+  line-height: 1.8;
+  position: relative;
+  padding-left: var(--space-4);
+}
+
+.reviewText::before {
+  content: '"';
+  position: absolute;
+  left: 0;
+  top: -5px;
+  font-size: 2rem;
+  font-family: var(--font-serif);
+  color: var(--color-accent-9);
+  opacity: 0.5;
+}
+
+.cta {
+  text-align: center;
+  margin-top: var(--space-8);
+  padding: var(--space-7);
+  background: linear-gradient(135deg, var(--color-neutral-2), var(--color-cream));
+  border-radius: var(--radius-5);
+}
+
+.cta h3 {
+  font: var(--font-heading);
+  color: var(--color-charcoal);
+  margin-bottom: var(--space-3);
+}
+
+.cta p {
+  font: var(--font-body);
+  color: var(--color-charcoal-light);
+  margin-bottom: var(--space-5);
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: var(--space-7) var(--space-4);
+  }
+
+  .stats {
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .content {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .reviewHeader {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+}

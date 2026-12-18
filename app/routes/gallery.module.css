@@ -1,0 +1,132 @@
+.container {
+  min-height: 100vh;
+  background: var(--color-neutral-1);
+}
+
+.hero {
+  padding: var(--space-9) var(--space-6);
+  text-align: center;
+  background: linear-gradient(
+    135deg,
+    var(--color-neutral-2) 0%,
+    var(--color-cream) 50%,
+    var(--color-neutral-3) 100%
+  );
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--color-accent-9), var(--color-gold), var(--color-accent-9), transparent);
+}
+
+.title {
+  font: var(--font-display);
+  color: var(--color-charcoal);
+  margin-bottom: var(--space-3);
+  animation: fade-in-up 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.subtitle {
+  font: var(--font-body);
+  font-size: 1.125rem;
+  color: var(--color-charcoal-light);
+  max-width: 600px;
+  margin: 0 auto;
+  animation: fade-in-up 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both;
+}
+
+.content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-5);
+}
+
+.imageCard {
+  position: relative;
+  aspect-ratio: 4/3;
+  border-radius: var(--radius-4);
+  overflow: hidden;
+  background: var(--color-neutral-3);
+  cursor: pointer;
+  animation: fade-in-up 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.imageCard:nth-child(1) { animation-delay: 0.05s; }
+.imageCard:nth-child(2) { animation-delay: 0.1s; }
+.imageCard:nth-child(3) { animation-delay: 0.15s; }
+.imageCard:nth-child(4) { animation-delay: 0.2s; }
+.imageCard:nth-child(5) { animation-delay: 0.25s; }
+.imageCard:nth-child(6) { animation-delay: 0.3s; }
+
+.imageCard img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.imageCard:hover img {
+  transform: scale(1.1);
+}
+
+.imageCard::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--color-charcoal) 60%, transparent) 0%,
+    transparent 50%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.imageCard:hover::after {
+  opacity: 1;
+}
+
+.imageCaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--space-4);
+  color: var(--color-cream);
+  font: var(--font-body);
+  font-weight: 500;
+  transform: translateY(100%);
+  transition: transform 0.4s ease;
+  z-index: 1;
+}
+
+.imageCard:hover .imageCaption {
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: var(--space-7) var(--space-4);
+  }
+
+  .content {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: var(--space-4);
+  }
+}
