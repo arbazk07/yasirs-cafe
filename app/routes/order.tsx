@@ -3,33 +3,31 @@ import { MessageCircle, Phone, Navigation } from "lucide-react";
 import { Header } from "~/components/header/header";
 import { Footer } from "~/components/footer/footer";
 import { Button } from "~/components/ui/button/button";
+import { SITE_CONFIG, buildWhatsAppUrl } from "~/config/site";
 import styles from "./order.module.css";
-
-const PHONE_NUMBER = "+971-XX-XXX-XXXX";
-const WHATSAPP_NUMBER = "971XXXXXXXXX";
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "Order Now - Yasirs Cafa | WhatsApp & Phone Orders" },
+    { title: `Order Now - ${SITE_CONFIG.brandName} | WhatsApp & Phone Orders` },
     {
       name: "description",
-      content: "Order fresh chai and hot parathas from Yasirs Cafa. Quick ordering via WhatsApp or phone call.",
+      content: `Order fresh chai and hot parathas from ${SITE_CONFIG.brandName}. Quick ordering via WhatsApp or phone call.`,
     },
   ];
 }
 
 export default function Order() {
   const handleWhatsAppOrder = () => {
-    const message = "Hi, I want to order:\n[items]\n\nMy location is: [area]";
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
+    const message = `Hi, I want to order from ${SITE_CONFIG.brandName}:\n[items]\n\nMy location is: [area]`;
+    window.open(buildWhatsAppUrl(message), "_blank", "noopener,noreferrer");
   };
 
   const handleCallOrder = () => {
-    window.location.href = `tel:${PHONE_NUMBER}`;
+    window.location.href = `tel:${SITE_CONFIG.phoneHref}`;
   };
 
   const handleDirections = () => {
-    window.open("https://maps.google.com/?q=Your+Restaurant+Location", "_blank");
+    window.open(SITE_CONFIG.mapsDirectionsUrl, "_blank", "noopener,noreferrer");
   };
 
   return (

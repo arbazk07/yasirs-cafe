@@ -1,21 +1,19 @@
 import { Phone, MessageCircle, MapPin, Menu as MenuIcon } from "lucide-react";
 import { Link } from "react-router";
+import { SITE_CONFIG, buildWhatsAppUrl } from "~/config/site";
 import styles from "./mobile-action-bar.module.css";
-
-const PHONE_NUMBER = "+971-XX-XXX-XXXX";
-const WHATSAPP_NUMBER = "971XXXXXXXXX";
 
 export function MobileActionBar() {
   const handleWhatsAppClick = () => {
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=Hi, I want to order from Yasirs Cafa`, "_blank");
+    window.open(buildWhatsAppUrl(`Hi, I want to order from ${SITE_CONFIG.brandName}`), "_blank", "noopener,noreferrer");
   };
 
   const handleCallClick = () => {
-    window.location.href = `tel:${PHONE_NUMBER}`;
+    window.location.href = `tel:${SITE_CONFIG.phoneHref}`;
   };
 
   const handleDirectionsClick = () => {
-    window.open("https://maps.google.com/?q=Your+Restaurant+Location", "_blank");
+    window.open(SITE_CONFIG.mapsDirectionsUrl, "_blank", "noopener,noreferrer");
   };
 
   return (

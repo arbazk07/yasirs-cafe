@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { SITE_CONFIG } from "~/config/site";
 import styles from "./footer.module.css";
 
 export function Footer() {
@@ -8,8 +9,8 @@ export function Footer() {
       <div className={styles.container}>
         <div className={styles.grid}>
           <div className={styles.section}>
-            <h3>Yasirs Cafa</h3>
-            <p>Fresh chai. Hot paratha. Made for your everyday cravings.</p>
+            <h3>{SITE_CONFIG.brandName}</h3>
+            <p>{SITE_CONFIG.tagline}</p>
             <p>Dine in or takeaway. Fast service. Hygienic kitchen.</p>
           </div>
 
@@ -39,15 +40,15 @@ export function Footer() {
             <div className={styles.contactInfo}>
               <div className={styles.contactItem}>
                 <Phone size={16} />
-                <span>+971-XX-XXX-XXXX</span>
+                <span>{SITE_CONFIG.phoneDisplay}</span>
               </div>
               <div className={styles.contactItem}>
                 <Mail size={16} />
-                <span>info@yasirscafa.com</span>
+                <span>{SITE_CONFIG.email}</span>
               </div>
               <div className={styles.contactItem}>
                 <MapPin size={16} />
-                <span>Dubai, UAE</span>
+                <span>{SITE_CONFIG.city}</span>
               </div>
             </div>
           </div>
@@ -72,7 +73,9 @@ export function Footer() {
         </div>
 
         <div className={styles.bottom}>
-          <p>&copy; {new Date().getFullYear()} Yasirs Cafa. All rights reserved.</p>
+          <p>
+            &copy; {new Date().getFullYear()} {SITE_CONFIG.brandName}. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>

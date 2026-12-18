@@ -2,14 +2,15 @@ import type { Route } from "./+types/locations";
 import { MapPin, Clock, Phone, Mail, Navigation } from "lucide-react";
 import { Header } from "~/components/header/header";
 import { Footer } from "~/components/footer/footer";
+import { SITE_CONFIG, buildWhatsAppUrl } from "~/config/site";
 import styles from "./locations.module.css";
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "Locations & Hours - Yasirs Cafa | Visit Us" },
+    { title: `Locations & Hours - ${SITE_CONFIG.brandName} | Visit Us` },
     {
       name: "description",
-      content: "Find Yasirs Cafa location, opening hours, and directions. Visit us for fresh chai and hot parathas.",
+      content: `Find ${SITE_CONFIG.brandName} location, opening hours, and directions. Visit us for fresh chai and hot parathas.`,
     },
   ];
 }
@@ -28,21 +29,26 @@ export default function Locations() {
         <div className={styles.mainGrid}>
           <div className={styles.mapSection}>
             <div className={styles.mapContainer}>
-              <div className={styles.mapPlaceholder}>
-                <div className={styles.mapIcon}>
-                  <MapPin size={64} strokeWidth={1.5} />
-                </div>
-                <p className={styles.mapText}>Interactive Map Coming Soon</p>
-                <p className={styles.mapSubtext}>Google Maps integration will be embedded here</p>
-              </div>
+              <iframe
+                title={`${SITE_CONFIG.brandName} Map`}
+                src={SITE_CONFIG.mapsEmbedUrl}
+                style={{ width: "100%", height: "100%", minHeight: "340px", border: 0 }}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
             </div>
-            
+
             <div className={styles.quickActions}>
-              <a href="#" className={styles.actionButton}>
+              <a
+                href={SITE_CONFIG.mapsDirectionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.actionButton}
+              >
                 <Navigation size={20} />
                 Get Directions
               </a>
-              <a href="tel:+971-XX-XXX-XXXX" className={styles.actionButton}>
+              <a href={`tel:${SITE_CONFIG.phoneHref}`} className={styles.actionButton}>
                 <Phone size={20} />
                 Call Us
               </a>
@@ -108,25 +114,30 @@ export default function Locations() {
               </div>
               <div className={styles.cardBody}>
                 <div className={styles.contactGrid}>
-                  <a href="tel:+971-XX-XXX-XXXX" className={styles.contactLink}>
+                  <a href={`tel:${SITE_CONFIG.phoneHref}`} className={styles.contactLink}>
                     <Phone size={20} />
                     <div className={styles.contactDetails}>
                       <span className={styles.contactLabel}>Phone</span>
-                      <span className={styles.contactValue}>+971-XX-XXX-XXXX</span>
+                      <span className={styles.contactValue}>{SITE_CONFIG.phoneDisplay}</span>
                     </div>
                   </a>
-                  <a href="https://wa.me/971XXXXXXXXX" className={styles.contactLink}>
+                  <a
+                    href={buildWhatsAppUrl(`Hi, I have a question about ${SITE_CONFIG.brandName}`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.contactLink}
+                  >
                     <Phone size={20} />
                     <div className={styles.contactDetails}>
                       <span className={styles.contactLabel}>WhatsApp</span>
-                      <span className={styles.contactValue}>+971-XX-XXX-XXXX</span>
+                      <span className={styles.contactValue}>{SITE_CONFIG.phoneDisplay}</span>
                     </div>
                   </a>
-                  <a href="mailto:info@yasirscafa.com" className={styles.contactLink}>
+                  <a href={`mailto:${SITE_CONFIG.email}`} className={styles.contactLink}>
                     <Mail size={20} />
                     <div className={styles.contactDetails}>
                       <span className={styles.contactLabel}>Email</span>
-                      <span className={styles.contactValue}>info@yasirscafa.com</span>
+                      <span className={styles.contactValue}>{SITE_CONFIG.email}</span>
                     </div>
                   </a>
                 </div>
